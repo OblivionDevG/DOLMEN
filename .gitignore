@@ -15,3 +15,4 @@ Saved
 .idea/
 *.sln.iml
 .vs/
+*.DotSettings.user
