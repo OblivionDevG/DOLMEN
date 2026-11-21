@@ -3,6 +3,7 @@
 #include "Components/BoxComponent.h"
 #include "EnhancedInputComponent.h"
 #include "InputAction.h"
+#include "Kismet/GameplayStatics.h"
 #include "EnemyCharacter.h"
 
 AExplorationProtagonist::AExplorationProtagonist()
@@ -31,11 +32,26 @@ void AExplorationProtagonist::SetupPlayerInputComponent(UInputComponent* PlayerI
 void AExplorationProtagonist::BeginPlay()
 {
     Super::BeginPlay();
-
+#pragma region DETECCION DE ENEMIGOS
     DetectionBox->OnComponentBeginOverlap.AddDynamic(this, &AExplorationProtagonist::OnDetectionBeginOverlap);
     DetectionBox->OnComponentEndOverlap.AddDynamic(this, &AExplorationProtagonist::OnDetectionEndOverlap);
+#pragma endregion    
 }
-
+#pragma region FUNCIONES PARA ATAQUE EXPLORACION
+/**1.Función que Imprime que se está iniciando el combate y también carga el mapa con su indicador FName*/
+void AExplorationProtagonist::DetectarEnemigos()
+{
+    if (IsValid(EnemyToDetect))
+    {
+        UE_LOG(LogTemp, Warning, TEXT("Iniciando combate"));
+        UGameplayStatics::OpenLevel(this, FName("BattleMap"));
+    }
+    else
+    {
+        UE_LOG(LogTemp, Warning, TEXT("No hay enemigos cerca"));
+    }
+}
+/**2.Función que ejecuta la función OnDetectionBeginOverlap declarada en .h con sus respectivos parámetros*/
 void AExplorationProtagonist::OnDetectionBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
     AEnemyCharacter* DetectedEnemy = Cast<AEnemyCharacter>(OtherActor);
@@ -44,9 +60,10 @@ void AExplorationProtagonist::OnDetectionBeginOverlap(UPrimitiveComponent* Overl
     {
         EnemyToDetect = DetectedEnemy;
         UE_LOG(LogTemp, Warning, TEXT("Enemigo detectado"));
+        DetectarEnemigos();
     }
 }
-
+/**3.Función que vuelve a poner el puntero como nullptr si no hay ningún enemigo en la UBoxComponent */
 void AExplorationProtagonist::OnDetectionEndOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
 {
     if (OtherActor == EnemyToDetect)
@@ -55,15 +72,4 @@ void AExplorationProtagonist::OnDetectionEndOverlap(UPrimitiveComponent* Overlap
         UE_LOG(LogTemp, Warning, TEXT("Enemigo fuera del rango"));
     }
 }
-
-void AExplorationProtagonist::DetectarEnemigos()
-{
-    if (IsValid(EnemyToDetect))
-    {
-        UE_LOG(LogTemp, Warning, TEXT("Iniciando combate"));
-    }
-    else
-    {
-        UE_LOG(LogTemp, Warning, TEXT("No hay enemigos cerca"));
-    }
-}
+#pragma endregion

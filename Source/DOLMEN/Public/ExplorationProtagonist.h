@@ -23,7 +23,8 @@ public:
 protected:
 	virtual void BeginPlay() override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
-
+	
+# pragma region DELCARACIONES DE DETECCION DE ENEMIGOS
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	UInputAction* exAttack;
 
@@ -39,3 +40,4 @@ protected:
 	UFUNCTION()
 	void OnDetectionEndOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex);
 };
+#pragma endregion
