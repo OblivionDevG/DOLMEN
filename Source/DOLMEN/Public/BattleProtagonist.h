@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "DOLMENCharacter.h"
+#include "DOLMEN/DOLMENCharacter.h"
 #include "BattleProtagonist.generated.h"
 
 /**

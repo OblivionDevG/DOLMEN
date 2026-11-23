@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "DOLMENGameMode.h"
+#include "DOLMEN/DOLMENGameMode.h"
 #include "DolmenGameModeBattle.generated.h"
 
 /**
@@ -14,4 +14,6 @@ class DOLMEN_API ADolmenGameModeBattle : public ADOLMENGameMode
 {
 	GENERATED_BODY()
 	
+public:
+	ADolmenGameModeBattle();
 };

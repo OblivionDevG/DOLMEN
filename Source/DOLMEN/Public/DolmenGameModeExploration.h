@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "DOLMENGameMode.h"
+#include "DOLMEN/DOLMENGameMode.h"
 #include "DolmenGameModeExploration.generated.h"
 
 /**
