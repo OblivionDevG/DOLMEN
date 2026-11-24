@@ -1,5 +1,63 @@
 // Fill out your copyright notice in the Description page of Project Settings.
-
-
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
+#include "InputAction.h"
 #include "BattleProtagonist.h"
 
+
+void ABattleProtagonist::NotifyControllerChanged()
+{
+	Super::NotifyControllerChanged();
+
+	// Add Input Mapping Context
+	if (APlayerController* PlayerController = Cast<APlayerController>(Controller))
+	{
+		if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer()))
+		{
+			Subsystem->AddMappingContext(BattleMappingContext, 0);
+		}
+	}
+}
+void ABattleProtagonist::SetupPlayerInputComponent(UInputComponent* BattleInputComponent)
+{
+	Super::SetupPlayerInputComponent(BattleInputComponent);
+	
+	if (UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(BattleInputComponent))
+	{
+		//Attack RPG
+		EnhancedInputComponent -> BindAction(AttackRPG, ETriggerEvent::Started, this, &ABattleProtagonist::AttackRPGFunction);
+		
+		//Block RPG
+		EnhancedInputComponent -> BindAction(BlockRPG, ETriggerEvent::Started, this, &ABattleProtagonist::BlockRPGFunction);
+		
+		//Item RPG
+		EnhancedInputComponent -> BindAction(ItemRPG, ETriggerEvent::Started, this, &ABattleProtagonist::ItemRPGFunction);
+		
+		//Especial RPG
+		EnhancedInputComponent -> BindAction(EspecialRPG, ETriggerEvent::Started, this, &ABattleProtagonist::EspecialRPGFunction);
+		
+	}
+	else
+	{
+		UE_LOG(LogTemplateCharacter, Error, TEXT("'%s' Failed to find an Enhanced Input component! This template is built to use the Enhanced Input system. If you intend to use the legacy system, then you will need to update this C++ file."), *GetNameSafe(this));
+	}  
+	
+}
+
+void ABattleProtagonist::AttackRPGFunction()
+{
+	UE_LOG(LogTemp, Warning, TEXT("AttackRPG"));
+}
+void ABattleProtagonist::BlockRPGFunction()
+{
+	UE_LOG(LogTemp, Warning, TEXT("BlockRPG"));
+}
+void ABattleProtagonist::ItemRPGFunction()
+{
+	UE_LOG(LogTemp, Warning, TEXT("BlockRPG"));
+}
+void ABattleProtagonist::EspecialRPGFunction()
+
+{
+	UE_LOG(LogTemp, Warning, TEXT("BlockRPG"));
+}
