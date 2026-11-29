@@ -3,7 +3,9 @@
 #include "Components/BoxComponent.h"
 #include "EnhancedInputComponent.h"
 #include "InputActionValue.h"
+#include "GameFramework/PlayerController.h"
 #include "InputAction.h"
+#include "TimerManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "EnemyCharacter.h"
 #include "EnhancedInputSubsystems.h"
@@ -14,7 +16,7 @@ AExplorationProtagonist::AExplorationProtagonist()
     DetectionBox->SetupAttachment(GetRootComponent());
     DetectionBox->SetBoxExtent(FVector(60.0f, 60.0f, 60.0f));
     DetectionBox->SetRelativeLocation(FVector(150.0f, 0.0f, 0.0f));
-    DetectionBox->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+    DetectionBox->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     DetectionBox->SetCollisionResponseToAllChannels(ECR_Ignore);
     DetectionBox->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
     DetectionBox->SetGenerateOverlapEvents(true);
@@ -103,31 +105,63 @@ void AExplorationProtagonist::BeginPlay()
 #pragma endregion    
 }
 #pragma region FUNCIONES PARA ATAQUE EXPLORACION
+
+void AExplorationProtagonist::ActivarColission()
+{
+    // Bloquear movimiento y cámara
+    if (APlayerController* PlayerController = Cast<APlayerController>(GetController()))
+    {
+        PlayerController->SetIgnoreMoveInput(true);
+        PlayerController->SetIgnoreLookInput(true);
+    }
+    DetectionBox->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+    UE_LOG(LogTemp, Warning, TEXT("Detección activada"));
+    
+    GetWorldTimerManager().SetTimer(DeteccionBoxTimer,this,&AExplorationProtagonist::DesactivarColission,1.0f,false);
+    
+}
+
+void AExplorationProtagonist::DesactivarColission()
+{
+    // Bloquear movimiento y cámara
+    if (APlayerController* PlayerController = Cast<APlayerController>(GetController()))
+    {
+        PlayerController->SetIgnoreMoveInput(false);
+        PlayerController->SetIgnoreLookInput(false);
+    }
+    DetectionBox->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    UE_LOG(LogTemp, Warning, TEXT("Detección desactivada"));
+}
+
+
 /**1.Función que Imprime que se está iniciando el combate y también carga el mapa con su indicador FName*/
 void AExplorationProtagonist::DetectarEnemigos()
 {
-    if (IsValid(EnemyToDetect))
-    {
-        UE_LOG(LogTemp, Warning, TEXT("Iniciando combate"));
-        UGameplayStatics::OpenLevel(this, FName("BattleMap"));
-    }
-    else
-    {
-        UE_LOG(LogTemp, Warning, TEXT("No hay enemigos cerca"));
-    }
+    ActivarColission();
+   
 }
+
 /**2.Función que ejecuta la función OnDetectionBeginOverlap declarada en .h con sus respectivos parámetros*/
 void AExplorationProtagonist::OnDetectionBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
     AEnemyCharacter* DetectedEnemy = Cast<AEnemyCharacter>(OtherActor);
-
+    
     if (DetectedEnemy)
     {
         EnemyToDetect = DetectedEnemy;
+
         UE_LOG(LogTemp, Warning, TEXT("Enemigo detectado"));
-        DetectarEnemigos();
+
+        // Iniciar combate y cargar el mapa
+        if (IsValid(EnemyToDetect))
+        {
+            UE_LOG(LogTemp, Warning, TEXT("Iniciando combate"));
+
+            UGameplayStatics::OpenLevel(this, FName("BattleMap"));
+        }
     }
 }
+
 /**3.Función que vuelve a poner el puntero como nullptr si no hay ningún enemigo en la UBoxComponent */
 void AExplorationProtagonist::OnDetectionEndOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
 {

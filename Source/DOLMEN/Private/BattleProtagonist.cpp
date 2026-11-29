@@ -1,8 +1,9 @@
 // Fill out your copyright notice in the Description page of Project Settings.
+
+#include "BattleProtagonist.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "InputAction.h"
-#include "BattleProtagonist.h"
 
 
 void ABattleProtagonist::NotifyControllerChanged()

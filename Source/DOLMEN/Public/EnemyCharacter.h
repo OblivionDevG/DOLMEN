@@ -6,25 +6,32 @@
 #include "GameFramework/Character.h"
 #include "EnemyCharacter.generated.h"
 
+class USphereComponent;
+
 UCLASS()
 class DOLMEN_API AEnemyCharacter : public ACharacter
 {
 	GENERATED_BODY()
-	
 
 public:
-	// Sets default values for this character's properties
+
+	// Constructor
 	AEnemyCharacter();
 
 protected:
-	// Called when the game starts or when spawned
+
+	// Esfera de detección del enemigo
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Collision")
+	TObjectPtr<USphereComponent> SphereCollisionEnemy;
+
+	// Se ejecuta al comenzar el juego
 	virtual void BeginPlay() override;
 
-public:	
-	// Called every frame
+public:
+
+	// Se ejecuta cada frame
 	virtual void Tick(float DeltaTime) override;
 
-	// Called to bind functionality to input
-	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
-
+	// Configuración de inputs
+	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 };

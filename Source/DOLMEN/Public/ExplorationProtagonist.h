@@ -62,6 +62,14 @@ protected:
 
 	UFUNCTION()
 	void OnDetectionEndOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex);
+	
+	FTimerHandle DeteccionBoxTimer;
+	
+	UFUNCTION()
+	void ActivarColission();
+	
+	UFUNCTION()
+	void DesactivarColission();
 #pragma endregion
 };
 
