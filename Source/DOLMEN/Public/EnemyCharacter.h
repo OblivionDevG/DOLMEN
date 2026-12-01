@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "ExplorationProtagonist.h"
 #include "GameFramework/Character.h"
 #include "EnemyCharacter.generated.h"
 
@@ -34,4 +35,13 @@ public:
 
 	// Configuración de inputs
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+	
+	// Detección del personaje principal para iniciar combate
+	UFUNCTION(BlueprintCallable)
+	void IniciarCombateEnemigo();
+	//On Detection Begin Overlapp
+	UFUNCTION()
+	void OnDetectionBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Enemy")
+	AExplorationProtagonist* ExplorationCharacter;
 };

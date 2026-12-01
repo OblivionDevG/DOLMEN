@@ -4,6 +4,7 @@
 #include "EnemyCharacter.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SphereComponent.h"	
+#include "Kismet/GameplayStatics.h"
 
 
 // Sets default values
@@ -17,12 +18,18 @@ AEnemyCharacter::AEnemyCharacter()
 	SphereCollisionEnemy = CreateDefaultSubobject<USphereComponent>(TEXT("SphereCollisionEnemy"));
 	SphereCollisionEnemy->SetupAttachment(RootComponent);
 	SphereCollisionEnemy->SetSphereRadius(250.0f);
+	SphereCollisionEnemy->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	SphereCollisionEnemy->SetCollisionObjectType(ECC_WorldDynamic);
+	SphereCollisionEnemy->SetCollisionResponseToAllChannels(ECR_Ignore);
+	SphereCollisionEnemy->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
+	SphereCollisionEnemy->SetGenerateOverlapEvents(true);
 }
 
 // Called when the game starts or when spawned
 void AEnemyCharacter::BeginPlay()
 {
 	Super::BeginPlay();
+	SphereCollisionEnemy->OnComponentBeginOverlap. AddDynamic(this, &AEnemyCharacter::OnDetectionBeginOverlap);
 	
 }
 
@@ -39,4 +46,27 @@ void AEnemyCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
 }
+#pragma region IniciarCombateFunction
+/**Inicia el combate dando VENTAJA AL ENEMIGO EN EL PRIMER TURNO */
+void AEnemyCharacter::IniciarCombateEnemigo()
+{
+	
+	
+}
 
+void AEnemyCharacter::OnDetectionBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	AExplorationProtagonist* DetectedProtagonist= Cast<AExplorationProtagonist>(OtherActor);
+    
+	if (DetectedProtagonist)
+	{
+		ExplorationCharacter = DetectedProtagonist;
+
+		UE_LOG(LogTemp, Warning, TEXT("Enemigo detectado"));
+		
+		UE_LOG(LogTemp, Warning, TEXT("Iniciando combate"));
+
+		UGameplayStatics::OpenLevel(this, FName("BattleMap"));
+		
+	}
+}
