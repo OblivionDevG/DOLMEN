@@ -4,6 +4,7 @@
 #include "EnemyCharacter.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SphereComponent.h"	
+#include "DolmenGameInstance.h"
 #include "Kismet/GameplayStatics.h"
 
 
@@ -50,9 +51,15 @@ void AEnemyCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 /**Inicia el combate dando VENTAJA AL ENEMIGO EN EL PRIMER TURNO */
 void AEnemyCharacter::IniciarCombateEnemigo()
 {
-	
-	
-}
+	UE_LOG(LogTemp, Warning, TEXT("Iniciando combate"));
+	//Ejecutar función en el GameInstance de asignar prioridad de ataque al enemigo (this) y luego carga el mapa
+	UDolmenGameInstance* GI = Cast<UDolmenGameInstance>(GetGameInstance());
+	if (IsValid(GI))
+	{
+		GI->SetEnemyPriority();
+		UGameplayStatics::OpenLevel(this, FName("BattleMap"));
+	}
+}		
 
 void AEnemyCharacter::OnDetectionBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
@@ -64,9 +71,8 @@ void AEnemyCharacter::OnDetectionBeginOverlap(UPrimitiveComponent* OverlappedCom
 
 		UE_LOG(LogTemp, Warning, TEXT("Enemigo detectado"));
 		
-		UE_LOG(LogTemp, Warning, TEXT("Iniciando combate"));
-
-		UGameplayStatics::OpenLevel(this, FName("BattleMap"));
+		IniciarCombateEnemigo();
 		
 	}
 }
+#pragma endregion

@@ -13,5 +13,11 @@ UCLASS()
 class DOLMEN_API UDolmenGameInstance : public UGameInstance
 {
 	GENERATED_BODY()
+public:
+	UFUNCTION(BlueprintImplementableEvent, Category = "Priority Attack")
+	void SetPlayerPriority();
+	
+	UFUNCTION(BlueprintImplementableEvent, Category = "Priority Attack")
+	void SetEnemyPriority();
 	
 };

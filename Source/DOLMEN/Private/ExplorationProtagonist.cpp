@@ -8,6 +8,7 @@
 #include "TimerManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "EnemyCharacter.h"
+#include "DolmenGameInstance.h"
 #include "EnhancedInputSubsystems.h"
 
 AExplorationProtagonist::AExplorationProtagonist()
@@ -146,21 +147,27 @@ void AExplorationProtagonist::OnDetectionBeginOverlap(UPrimitiveComponent* Overl
 {
     AEnemyCharacter* DetectedEnemy = Cast<AEnemyCharacter>(OtherActor);
     
-    if (DetectedEnemy)
+    if (!IsValid(DetectedEnemy))
     {
-        EnemyToDetect = DetectedEnemy;
-
-        UE_LOG(LogTemp, Warning, TEXT("Enemigo detectado"));
-
-        // Iniciar combate y cargar el mapa
-        if (IsValid(EnemyToDetect))
-        {
-            UE_LOG(LogTemp, Warning, TEXT("Iniciando combate"));
-
-            UGameplayStatics::OpenLevel(this, FName("BattleMap"));
-        }
+        return;
+    }    
+    EnemyToDetect = DetectedEnemy;
+    UE_LOG(LogTemp, Warning, TEXT("Enemigo detectado"));
+    
+    //Obtener GameInstance y asignarle un puntero
+    UDolmenGameInstance* GI = Cast<UDolmenGameInstance>(GetGameInstance());
+    
+    // ComprobarIniciar combate y cargar el mapa
+    if (!IsValid(GI))
+    {
+        return;
     }
+    UE_LOG(LogTemp, Warning, TEXT("Iniciando combate"));
+    GI->SetPlayerPriority();
+    UGameplayStatics::OpenLevel(this, FName("BattleMap"));
 }
+    
+
 
 /**3.Función que vuelve a poner el puntero como nullptr si no hay ningún enemigo en la UBoxComponent */
 void AExplorationProtagonist::OnDetectionEndOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
