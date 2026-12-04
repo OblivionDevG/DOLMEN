@@ -48,15 +48,18 @@ protected:
 	void Look(const FInputActionValue& Value);
 	
 # pragma region DELCARACIONES DE DETECCION DE ENEMIGOS
+	
+	
+	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	UInputAction* exAttack;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "EnemyDetection")
 	UBoxComponent* DetectionBox;
 
-	UPROPERTY()
+	UPROPERTY(BlueprintReadOnly)
 	AEnemyCharacter* EnemyToDetect = nullptr;
-
+	
 	UFUNCTION()
 	void OnDetectionBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
 
@@ -70,6 +73,13 @@ protected:
 	
 	UFUNCTION()
 	void DesactivarColission();
+	
+	UFUNCTION(BlueprintImplementableEvent, Category = "Iniciando Comabte")
+	void ReproducirAnimacionAtaqueEx();
+	
+	UFUNCTION(BlueprintCallable,Category= "Iniciando Combate")
+	void CargarMapaDeBatalla();
+	
 #pragma endregion
 };
 

@@ -8,7 +8,7 @@
 #include "EnemyCharacter.generated.h"
 
 class USphereComponent;
-
+class AExplorationProtagonist;
 UCLASS()
 class DOLMEN_API AEnemyCharacter : public ACharacter
 {
@@ -27,6 +27,9 @@ protected:
 
 	// Se ejecuta al comenzar el juego
 	virtual void BeginPlay() override;
+	
+	
+	
 
 public:
 
@@ -38,10 +41,17 @@ public:
 	
 	// Detección del personaje principal para iniciar combate
 	UFUNCTION(BlueprintCallable)
-	void IniciarCombateEnemigo();
+	void CargarMapaBatalla();
 	//On Detection Begin Overlapp
 	UFUNCTION()
 	void OnDetectionBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Enemy")
 	AExplorationProtagonist* ExplorationCharacter;
+	
+	//Recibir ataque del personaje principal
+	void RecibirAtaque(AExplorationProtagonist* Atacante);
+	
+	// Animation Montage de reacción al recibir un ataque
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Animation")
+	TObjectPtr<UAnimMontage> HitReactionMontage;
 };

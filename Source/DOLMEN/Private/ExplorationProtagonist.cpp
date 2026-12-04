@@ -30,7 +30,7 @@ void AExplorationProtagonist::SetupPlayerInputComponent(UInputComponent* PlayerI
 
     if (UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent))
     {
-        EnhancedInputComponent->BindAction(exAttack, ETriggerEvent::Started, this, &AExplorationProtagonist::DetectarEnemigos);
+        EnhancedInputComponent->BindAction(exAttack, ETriggerEvent::Started, this, &AExplorationProtagonist::ActivarColission);
         // Jumping
         EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Started, this, &ACharacter::Jump);
         EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
@@ -107,19 +107,40 @@ void AExplorationProtagonist::BeginPlay()
 }
 #pragma region FUNCIONES PARA ATAQUE EXPLORACION
 
+void AExplorationProtagonist::CargarMapaDeBatalla()
+{
+    
+    UGameplayStatics::OpenLevel(this, FName("BattleMap"));   
+}
+
+
+//  1 ACTIVAR O DESACTIVAR COLISSION
 void AExplorationProtagonist::ActivarColission()
 {
+    EnemyToDetect = nullptr;
+
+    // Activar primero la detección
+    DetectionBox->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+
+    UE_LOG(LogTemp, Warning, TEXT("DetectionBox activada"));
+
+    // Reproducir animación
+    ReproducirAnimacionAtaqueEx();
+
     // Bloquear movimiento y cámara
     if (APlayerController* PlayerController = Cast<APlayerController>(GetController()))
     {
         PlayerController->SetIgnoreMoveInput(true);
         PlayerController->SetIgnoreLookInput(true);
     }
-    DetectionBox->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
-    UE_LOG(LogTemp, Warning, TEXT("Detección activada"));
-    
-    GetWorldTimerManager().SetTimer(DeteccionBoxTimer,this,&AExplorationProtagonist::DesactivarColission,1.0f,false);
-    
+
+    GetWorldTimerManager().SetTimer(
+        DeteccionBoxTimer,
+        this,
+        &AExplorationProtagonist::DesactivarColission,
+        1.0f,
+        false
+    );
 }
 
 void AExplorationProtagonist::DesactivarColission()
@@ -129,53 +150,55 @@ void AExplorationProtagonist::DesactivarColission()
     {
         PlayerController->SetIgnoreMoveInput(false);
         PlayerController->SetIgnoreLookInput(false);
-    }
+    }       
     DetectionBox->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     UE_LOG(LogTemp, Warning, TEXT("Detección desactivada"));
 }
 
 
-/**1.Función que Imprime que se está iniciando el combate y también carga el mapa con su indicador FName*/
-void AExplorationProtagonist::DetectarEnemigos()
-{
-    ActivarColission();
-   
-}
-
 /**2.Función que ejecuta la función OnDetectionBeginOverlap declarada en .h con sus respectivos parámetros*/
-void AExplorationProtagonist::OnDetectionBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+void AExplorationProtagonist::OnDetectionBeginOverlap(
+    UPrimitiveComponent* OverlappedComponent,
+    AActor* OtherActor,
+    UPrimitiveComponent* OtherComp,
+    int32 OtherBodyIndex,
+    bool bFromSweep,
+    const FHitResult& SweepResult)
 {
+    UE_LOG(LogTemp, Warning, TEXT("BEGIN OVERLAP EJECUTADO"));
+
+    UE_LOG(LogTemp, Warning, TEXT("Actor detectado: %s"), *GetNameSafe(OtherActor));
+
     AEnemyCharacter* DetectedEnemy = Cast<AEnemyCharacter>(OtherActor);
-    
+
     if (!IsValid(DetectedEnemy))
     {
-        return;
-    }    
-    EnemyToDetect = DetectedEnemy;
-    UE_LOG(LogTemp, Warning, TEXT("Enemigo detectado"));
-    
-    //Obtener GameInstance y asignarle un puntero
-    UDolmenGameInstance* GI = Cast<UDolmenGameInstance>(GetGameInstance());
-    
-    // ComprobarIniciar combate y cargar el mapa
-    if (!IsValid(GI))
-    {
+        UE_LOG(LogTemp, Warning, TEXT("El actor no es un AEnemyCharacter"));
         return;
     }
-    UE_LOG(LogTemp, Warning, TEXT("Iniciando combate"));
-    GI->SetPlayerPriority();
-    UGameplayStatics::OpenLevel(this, FName("BattleMap"));
+
+    EnemyToDetect = DetectedEnemy;
+
+    UE_LOG(LogTemp, Warning, TEXT("REFERENCIA GUARDADA: %s"), *GetNameSafe(EnemyToDetect));
+
+    EnemyToDetect->RecibirAtaque(this);
+
+    if (UDolmenGameInstance* GI = Cast<UDolmenGameInstance>(GetGameInstance()))
+    {
+        GI->SetPlayerPriority();
+    }
 }
     
-
 
 /**3.Función que vuelve a poner el puntero como nullptr si no hay ningún enemigo en la UBoxComponent */
 void AExplorationProtagonist::OnDetectionEndOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
 {
     if (OtherActor == EnemyToDetect)
     {
-        EnemyToDetect = nullptr;
+       
         UE_LOG(LogTemp, Warning, TEXT("Enemigo fuera del rango"));
+  
     }
 }
 #pragma endregion
+

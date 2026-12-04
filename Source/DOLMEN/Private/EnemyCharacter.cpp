@@ -2,10 +2,16 @@
 
 
 #include "EnemyCharacter.h"
+#include "ExplorationProtagonist.h"
+#include "Animation/AnimInstance.h"
+#include "Animation/AnimMontage.h"
 #include "Components/CapsuleComponent.h"
-#include "Components/SphereComponent.h"	
+#include "Components/SphereComponent.h"
 #include "DolmenGameInstance.h"
 #include "Kismet/GameplayStatics.h"
+#include "AIController.h"
+#include "BehaviorTree/BlackboardComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
 
 // Sets default values
@@ -47,32 +53,104 @@ void AEnemyCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
 }
+
 #pragma region IniciarCombateFunction
 /**Inicia el combate dando VENTAJA AL ENEMIGO EN EL PRIMER TURNO */
-void AEnemyCharacter::IniciarCombateEnemigo()
+void AEnemyCharacter::CargarMapaBatalla()
 {
-	UE_LOG(LogTemp, Warning, TEXT("Iniciando combate"));
-	//Ejecutar función en el GameInstance de asignar prioridad de ataque al enemigo (this) y luego carga el mapa
-	UDolmenGameInstance* GI = Cast<UDolmenGameInstance>(GetGameInstance());
-	if (IsValid(GI))
-	{
-		GI->SetEnemyPriority();
-		UGameplayStatics::OpenLevel(this, FName("BattleMap"));
-	}
+	
+	UGameplayStatics::OpenLevel(this, FName("BattleMap"));   
+	
+	
 }		
 
 void AEnemyCharacter::OnDetectionBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
 	AExplorationProtagonist* DetectedProtagonist= Cast<AExplorationProtagonist>(OtherActor);
     
-	if (DetectedProtagonist)
+	if (!IsValid (DetectedProtagonist))
 	{
-		ExplorationCharacter = DetectedProtagonist;
-
-		UE_LOG(LogTemp, Warning, TEXT("Enemigo detectado"));
-		
-		IniciarCombateEnemigo();
+	return;	
 		
 	}
+	
+	ExplorationCharacter = DetectedProtagonist;
+	UE_LOG(LogTemp, Warning, TEXT("Enemigo detectado"));
+	
+	CargarMapaBatalla();
+	
+	//Obtener GameInstance y asignarle un puntero
+	UDolmenGameInstance* GI = Cast<UDolmenGameInstance>(GetGameInstance());
+	
+	// ComprobarIniciar combate y cargar el mapa
+	if (!IsValid(GI))
+	{
+		return;	
+	}
+	UE_LOG(LogTemp, Warning, TEXT("Iniciando combate"));
+	GI->SetEnemyPriority();
 }
+
+
 #pragma endregion
+
+void AEnemyCharacter::RecibirAtaque(
+	AExplorationProtagonist* Atacante)
+{
+	if (!IsValid(Atacante))
+	{
+		return;
+	}
+
+	// Obtener AI Controller
+	AAIController* AIController =Cast<AAIController>(GetController());
+
+	if (!IsValid(AIController))
+	{
+		UE_LOG(LogTemp, Error, TEXT("AI Controller no encontrado"));
+		return;
+	}
+
+	// Obtener Blackboard
+	UBlackboardComponent* Blackboard = AIController->GetBlackboardComponent();
+
+	if (!IsValid(Blackboard))
+	{
+		UE_LOG(LogTemp, Error, TEXT("Blackboard no encontrado"));
+		return;
+	}
+
+	// Cambiar estado del enemigo
+	Blackboard->SetValueAsBool(TEXT("CombateIniciado?"),true
+	);
+
+	// Detener movimiento
+	AIController->StopMovement();
+
+	GetCharacterMovement()->StopMovementImmediately();
+
+	UE_LOG(LogTemp, Warning, TEXT("Enemigo detenido: combate iniciado"));
+	
+	// Comprobar que el Skeletal Mesh es válido
+	if (!IsValid(GetMesh()))
+	{
+		UE_LOG(LogTemp, Error, TEXT("Skeletal Mesh no encontrado"));
+		return;
+	}
+	
+	// Obtener el AnimInstance del enemigo
+	UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance();
+
+	// Comprobar que tenemos una instancia válida y un Montage asignado
+	if (IsValid(AnimInstance) && IsValid(HitReactionMontage))
+	{
+		// Reproducir la animación de reacción
+		AnimInstance->Montage_Play(HitReactionMontage);
+
+		UE_LOG(LogTemp, Warning, TEXT("Reproduciendo Hit Reaction"));
+	}
+	else
+	{
+		UE_LOG(LogTemp, Error, TEXT("No se pudo reproducir HitReactionMontage"));
+	}
+}
