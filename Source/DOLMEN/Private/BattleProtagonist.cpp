@@ -3,8 +3,38 @@
 #include "BattleProtagonist.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
+#include "EnemyBattle.h"
+#include "Kismet/GameplayStatics.h"
 #include "InputAction.h"
 
+
+void ABattleProtagonist::BeginPlay()
+{
+	Super::BeginPlay();
+
+	ActualHP = MaxHP;
+
+	TArray<AActor*> EnemigosEncontrados;
+
+	UGameplayStatics::GetAllActorsOfClass(
+		GetWorld(),AEnemyBattle::StaticClass(),EnemigosEncontrados
+	);
+
+	for (AActor* Enemigo : EnemigosEncontrados)
+	{
+		AEnemyBattle* EnemigoEncontrado =Cast<AEnemyBattle>(Enemigo);
+
+		if (IsValid(EnemigoEncontrado))
+		{
+			EnemigosEnCombate.Add(EnemigoEncontrado);
+		}
+	}
+	// Seleccionar inicialmente el primer enemigo
+	if (EnemigosEnCombate.Num() > 0)
+	{
+		EnemyTarget = EnemigosEnCombate[0];
+	}
+}
 
 void ABattleProtagonist::NotifyControllerChanged()
 {
@@ -47,8 +77,25 @@ void ABattleProtagonist::SetupPlayerInputComponent(UInputComponent* BattleInputC
 
 void ABattleProtagonist::AttackRPGFunction()
 {
+	
 	UE_LOG(LogTemp, Warning, TEXT("AttackRPG"));
+	AttackRestarVida();
 }
+
+void ABattleProtagonist::AttackRestarVida()
+{
+	if (!IsValid(EnemyTarget))
+	{
+		return;
+	}
+
+	const float Danio = 30.0f;
+
+	EnemyTarget->RecibirDanio(Danio);
+}
+
+
+
 void ABattleProtagonist::BlockRPGFunction()
 {
 	UE_LOG(LogTemp, Warning, TEXT("BlockRPG"));

@@ -14,4 +14,21 @@ class DOLMEN_API AEnemyBattle : public AEnemyCharacter
 {
 	GENERATED_BODY()
 	
+	virtual void BeginPlay() override;
+	
+	
+	
+public:
+	
+	
+	/**UPROPERTYS STATS DEL ENEMIGO**/
+	UPROPERTY (EditAnywhere, BlueprintReadWrite, Category = "Battle Default Enemy Stats")
+	int32 MaxHP = 100;
+	
+	UPROPERTY (EditAnywhere, BlueprintReadWrite, Category = "Battle Default Enemy Stats")
+	int32 ActualHP = 100;
+	
+	/**RECIBIR DAÑO**/
+	UFUNCTION(BlueprintCallable, Category = "BattleRPGFunctionsCallables")
+	void RecibirDanio(float Cantidad);
 };

@@ -3,19 +3,28 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "EnemyCharacter.h"
 #include "DOLMEN/DOLMENCharacter.h"
 #include "BattleProtagonist.generated.h"
 
 /**
  * 
  */
+class AEnemyBattle;
 UCLASS()
+
 class DOLMEN_API ABattleProtagonist : public ADOLMENCharacter
 {
 	GENERATED_BODY()
+
+public:
+	virtual void BeginPlay() override;
+
 	
-
-
+	
+	
+	
+	
 protected:
 	virtual void NotifyControllerChanged() override;
 	virtual void SetupPlayerInputComponent(UInputComponent* BattleInputComponent) override;
@@ -50,4 +59,29 @@ protected:
 	void ItemRPGFunction();
 	UFUNCTION(BlueprintCallable, Category = BattleRPGFunctionsCallables)
 	void EspecialRPGFunction();
+	
+	/**UFUNCTION DE AttackRPGFunction*/
+	UFUNCTION(BlueprintCallable, Category = BattleRPGFunctionsCallables)
+	void AttackRestarVida();
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = EnemigosEnBatalla)
+	TArray<AEnemyBattle*> EnemigosEnCombate;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = EnemigosEnBatalla)
+	AEnemyBattle* EnemyTarget;
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	/**UPROPERTYS STATS DEL JUGADOR**/
+	UPROPERTY(BlueprintReadWrite, Category = "Battle Defualt Protagonist Stats")
+	int32 MaxHP = 100;
+	
+	UPROPERTY (EditAnywhere, BlueprintReadWrite, Category = "Battle Default Stats")
+	int32 ActualHP = 100;
+	
+	
 };
