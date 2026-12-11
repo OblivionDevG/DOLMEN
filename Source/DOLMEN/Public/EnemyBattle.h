@@ -31,4 +31,12 @@ public:
 	/**RECIBIR DAÑO**/
 	UFUNCTION(BlueprintCallable, Category = "BattleRPGFunctionsCallables")
 	void RecibirDanio(float Cantidad);
+	UFUNCTION(BlueprintImplementableEvent, Category = "BattleRPGFunctionsCallables")
+	void ReproducirAnimacionDanioMorir();
+	UFUNCTION(BlueprintCallable, Category = "BattleRPGFunctionsCallables")
+	void MorirYDesturirActor();
+	UPROPERTY(BlueprintReadWrite, Category = "BattleRPGVariables")
+	bool EstaMuerto = false;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Animation")
+	TObjectPtr<UAnimMontage> HitBattleMontage;
 };

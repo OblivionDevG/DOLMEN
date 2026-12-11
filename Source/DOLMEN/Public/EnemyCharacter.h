@@ -54,4 +54,5 @@ public:
 	// Animation Montage de reacción al recibir un ataque
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Animation")
 	TObjectPtr<UAnimMontage> HitReactionMontage;
+	
 };

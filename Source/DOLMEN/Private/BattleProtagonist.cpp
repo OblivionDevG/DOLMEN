@@ -75,13 +75,14 @@ void ABattleProtagonist::SetupPlayerInputComponent(UInputComponent* BattleInputC
 	
 }
 
+
+/**Atacar y restar vida funciones**/
 void ABattleProtagonist::AttackRPGFunction()
 {
 	
 	UE_LOG(LogTemp, Warning, TEXT("AttackRPG"));
 	AttackRestarVida();
 }
-
 void ABattleProtagonist::AttackRestarVida()
 {
 	if (!IsValid(EnemyTarget))
@@ -89,7 +90,7 @@ void ABattleProtagonist::AttackRestarVida()
 		return;
 	}
 
-	const float Danio = 30.0f;
+	const float Danio = 10.0f;
 
 	EnemyTarget->RecibirDanio(Danio);
 }

@@ -188,7 +188,7 @@ void AExplorationProtagonist::OnDetectionBeginOverlap(
         GI->SetPlayerPriority();
     }
 }
-    
+
 
 /**3.Función que vuelve a poner el puntero como nullptr si no hay ningún enemigo en la UBoxComponent */
 void AExplorationProtagonist::OnDetectionEndOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)

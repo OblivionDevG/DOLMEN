@@ -149,8 +149,5 @@ void AEnemyCharacter::RecibirAtaque(
 
 		UE_LOG(LogTemp, Warning, TEXT("Reproduciendo Hit Reaction"));
 	}
-	else
-	{
-		UE_LOG(LogTemp, Error, TEXT("No se pudo reproducir HitReactionMontage"));
-	}
+	
 }
