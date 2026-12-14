@@ -33,6 +33,12 @@ protected:
 
 public:
 
+	DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(
+	FOnEnemyHealthChanged,
+	float, ActualHP,
+	float, MaxHP
+);
+	
 	// Se ejecuta cada frame
 	virtual void Tick(float DeltaTime) override;
 

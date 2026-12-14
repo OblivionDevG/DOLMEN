@@ -6,10 +6,11 @@
 void AEnemyBattle::BeginPlay()
 {
 	Super::BeginPlay();
+
 	ActualHP = MaxHP;
-	
 }
-/**Atacar y restar vida funciones**/
+
+/** Atacar y restar vida funciones **/
 void AEnemyBattle::RecibirDanio(float Cantidad)
 {
 	if (Cantidad <= 0.0f || EstaMuerto)
@@ -17,36 +18,34 @@ void AEnemyBattle::RecibirDanio(float Cantidad)
 		return;
 	}
 
-	ActualHP = FMath::Max(0, ActualHP - Cantidad);
+	// Reducir vida
+	ActualHP = FMath::Clamp(ActualHP - Cantidad, 0.0f, MaxHP);
 
-	UE_LOG(LogTemp, Warning,TEXT("HP restante del enemigo: %d"), ActualHP);
+	UE_LOG(LogTemp, Warning, TEXT("HP restante del enemigo: %f"), ActualHP);
 	
-	if (ActualHP >= 0.0f){
-		// Comprobar que el Skeletal Mesh es válido
-		if (!IsValid(GetMesh()))
-		{
-			UE_LOG(LogTemp, Error, TEXT("Skeletal Mesh no encontrado"));
-			return;
-		}
-		// Obtener el AnimInstance del enemigo
+	// Comprobar si ha muerto
+	if (ActualHP <= 0.0f)
+	{
+		EstaMuerto = true;
+		ReproducirAnimacionDanioMorir();
+		return;
+	}
+
+	// Reproducir animación de daño
+	if (IsValid(GetMesh()))
+	{
 		UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance();
-		// Comprobar que tenemos una instancia válida y un Montage asignado
+
 		if (IsValid(AnimInstance) && IsValid(HitBattleMontage))
 		{
-			// Reproducir la animación de reacción
 			AnimInstance->Montage_Play(HitBattleMontage);
 
 			UE_LOG(LogTemp, Warning, TEXT("Reproduciendo Hit Reaction"));
 		}
 		else
 		{
-			UE_LOG(LogTemp, Error, TEXT("No se pudo reproducir HitReactionMontage"));
+			UE_LOG(LogTemp, Error, TEXT("No se pudo reproducir HitBattleMontage"));
 		}
-	}
-	
-	if (ActualHP <= 0.0f){
-		EstaMuerto = true;	
-		ReproducirAnimacionDanioMorir();
 	}
 }
 
@@ -54,7 +53,6 @@ void AEnemyBattle::MorirYDesturirActor()
 {
 	if (EstaMuerto)
 	{
-		
 		Destroy();
 	}
 }

@@ -6,9 +6,13 @@
 #include "EnemyCharacter.h"
 #include "EnemyBattle.generated.h"
 
-/**
- * 
- */
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(
+	FOnEnemyHealthChanged,
+	float, CurrentHP,
+	float, MaxHP
+);
+
+
 UCLASS()
 class DOLMEN_API AEnemyBattle : public AEnemyCharacter
 {
@@ -23,10 +27,10 @@ public:
 	
 	/**UPROPERTYS STATS DEL ENEMIGO**/
 	UPROPERTY (EditAnywhere, BlueprintReadWrite, Category = "Battle Default Enemy Stats")
-	int32 MaxHP = 100;
+	float MaxHP = 100;
 	
 	UPROPERTY (EditAnywhere, BlueprintReadWrite, Category = "Battle Default Enemy Stats")
-	int32 ActualHP = 100;
+	float ActualHP = 100;
 	
 	/**RECIBIR DAÑO**/
 	UFUNCTION(BlueprintCallable, Category = "BattleRPGFunctionsCallables")
@@ -39,4 +43,5 @@ public:
 	bool EstaMuerto = false;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat|Animation")
 	TObjectPtr<UAnimMontage> HitBattleMontage;
+	
 };
