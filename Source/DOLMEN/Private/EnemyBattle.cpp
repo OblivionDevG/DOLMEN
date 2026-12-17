@@ -11,27 +11,32 @@ void AEnemyBattle::BeginPlay()
 }
 
 /** Atacar y restar vida funciones **/
-void AEnemyBattle::RecibirDanio(float Cantidad)
+
+void AEnemyBattle::RecibirDanio(int32 Cantidad)
 {
-	if (Cantidad <= 0.0f || EstaMuerto)
+	if (Cantidad <= 0 || EstaMuerto)
 	{
 		return;
 	}
 
-	// Reducir vida
-	ActualHP = FMath::Clamp(ActualHP - Cantidad, 0.0f, MaxHP);
+	// 1. Restar vida
+	ActualHP = FMath::Clamp(ActualHP - Cantidad, 0, MaxHP);
 
-	UE_LOG(LogTemp, Warning, TEXT("HP restante del enemigo: %f"), ActualHP);
-	
-	// Comprobar si ha muerto
-	if (ActualHP <= 0.0f)
+	UE_LOG(LogTemp, Warning,
+		TEXT("HP restante del enemigo: %d"), ActualHP);
+
+	// 2. Comprobar si ha muerto
+	if (ActualHP <= 0)
 	{
 		EstaMuerto = true;
 		ReproducirAnimacionDanioMorir();
 		return;
 	}
 
-	// Reproducir animación de daño
+	// 3. Si sigue vivo, actualizar la barra
+	ReproducirAnimacionDanioMorir();
+
+	// 4. Reproducir Hit Reaction
 	if (IsValid(GetMesh()))
 	{
 		UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance();
@@ -40,11 +45,8 @@ void AEnemyBattle::RecibirDanio(float Cantidad)
 		{
 			AnimInstance->Montage_Play(HitBattleMontage);
 
-			UE_LOG(LogTemp, Warning, TEXT("Reproduciendo Hit Reaction"));
-		}
-		else
-		{
-			UE_LOG(LogTemp, Error, TEXT("No se pudo reproducir HitBattleMontage"));
+			UE_LOG(LogTemp, Warning,
+				TEXT("Reproduciendo Hit Reaction"));
 		}
 	}
 }

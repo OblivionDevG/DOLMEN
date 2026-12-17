@@ -12,7 +12,7 @@ void ABattleProtagonist::BeginPlay()
 {
 	Super::BeginPlay();
 
-	ActualHP = MaxHP;
+	ActualHPProtagonist = MaxHPProtagonist;
 
 	TArray<AActor*> EnemigosEncontrados;
 
@@ -90,7 +90,7 @@ void ABattleProtagonist::AttackRestarVida()
 		return;
 	}
 
-	const float Danio = 10.0f;
+	const int32 Danio = 10.0f;
 
 	EnemyTarget->RecibirDanio(Danio);
 }

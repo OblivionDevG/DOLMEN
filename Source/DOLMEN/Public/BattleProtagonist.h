@@ -65,11 +65,8 @@ protected:
 	void AttackRestarVida();
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = EnemigosEnBatalla)
 	TArray<AEnemyBattle*> EnemigosEnCombate;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = EnemigosEnBatalla)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = EnemigosEnBatalla)
 	AEnemyBattle* EnemyTarget;
-	
-	
-	
 	
 	
 	
@@ -78,10 +75,10 @@ protected:
 	
 	/**UPROPERTYS STATS DEL JUGADOR**/
 	UPROPERTY(BlueprintReadWrite, Category = "Battle Defualt Protagonist Stats")
-	int32 MaxHP = 100;
+	int32 MaxHPProtagonist = 100;
 	
 	UPROPERTY (EditAnywhere, BlueprintReadWrite, Category = "Battle Default Stats")
-	int32 ActualHP = 100;
+	int32 ActualHPProtagonist = 100;
 	
 	
 };
