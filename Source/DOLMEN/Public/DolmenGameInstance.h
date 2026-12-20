@@ -6,6 +6,7 @@
 #include "Engine/GameInstance.h"
 #include "DolmenGameInstance.generated.h"
 
+class AEnemyExploration;
 /**
  * 
  */
@@ -20,4 +21,6 @@ public:
 	UFUNCTION(BlueprintImplementableEvent, Category = "Priority Attack")
 	void SetEnemyPriority();
 	
+	UFUNCTION(BlueprintImplementableEvent,BlueprintCallable, Category = "Combat")
+	void CargarMapaBatalla();
 };

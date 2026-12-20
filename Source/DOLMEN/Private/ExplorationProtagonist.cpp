@@ -7,7 +7,7 @@
 #include "InputAction.h"
 #include "TimerManager.h"
 #include "Kismet/GameplayStatics.h"
-#include "EnemyCharacter.h"
+#include "EnemyExploration.h"
 #include "DolmenGameInstance.h"
 #include "EnhancedInputSubsystems.h"
 
@@ -107,13 +107,6 @@ void AExplorationProtagonist::BeginPlay()
 }
 #pragma region FUNCIONES PARA ATAQUE EXPLORACION
 
-void AExplorationProtagonist::CargarMapaDeBatalla()
-{
-    
-    UGameplayStatics::OpenLevel(this, FName("BattleMap"));   
-}
-
-
 //  1 ACTIVAR O DESACTIVAR COLISSION
 void AExplorationProtagonist::ActivarColission()
 {
@@ -169,10 +162,10 @@ void AExplorationProtagonist::OnDetectionBeginOverlap(
 
     UE_LOG(LogTemp, Warning, TEXT("Actor detectado: %s"), *GetNameSafe(OtherActor));
 
-    AEnemyCharacter* DetectedEnemy = Cast<AEnemyCharacter>(OtherActor);
+    AEnemyExploration* DetectedEnemy = Cast<AEnemyExploration>(OtherActor);
 
     if (!IsValid(DetectedEnemy))
-    {
+    {   
         UE_LOG(LogTemp, Warning, TEXT("El actor no es un AEnemyCharacter"));
         return;
     }
@@ -186,6 +179,7 @@ void AExplorationProtagonist::OnDetectionBeginOverlap(
     if (UDolmenGameInstance* GI = Cast<UDolmenGameInstance>(GetGameInstance()))
     {
         GI->SetPlayerPriority();
+        //GI->CargarMapaBatalla();
     }
 }
 
@@ -195,7 +189,6 @@ void AExplorationProtagonist::OnDetectionEndOverlap(UPrimitiveComponent* Overlap
 {
     if (OtherActor == EnemyToDetect)
     {
-       
         UE_LOG(LogTemp, Warning, TEXT("Enemigo fuera del rango"));
   
     }

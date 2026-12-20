@@ -3,13 +3,13 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "../DOLMENCharacter.h"
+#include "ProtagonistCharacter.h"
 #include "ExplorationProtagonist.generated.h"
 
 class UBoxComponent;
 class UInputAction;
 class UPrimitiveComponent;
-class AEnemyCharacter;
+class AEnemyExploration;
 
 UCLASS()
 class DOLMEN_API AExplorationProtagonist : public ADOLMENCharacter
@@ -49,8 +49,6 @@ protected:
 	
 # pragma region DELCARACIONES DE DETECCION DE ENEMIGOS
 	
-	
-	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
 	UInputAction* exAttack;
 
@@ -58,7 +56,7 @@ protected:
 	UBoxComponent* DetectionBox;
 
 	UPROPERTY(BlueprintReadOnly)
-	AEnemyCharacter* EnemyToDetect = nullptr;
+	AEnemyExploration* EnemyToDetect = nullptr;
 	
 	UFUNCTION()
 	void OnDetectionBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
@@ -76,9 +74,6 @@ protected:
 	
 	UFUNCTION(BlueprintImplementableEvent, Category = "Iniciando Comabte")
 	void ReproducirAnimacionAtaqueEx();
-	
-	UFUNCTION(BlueprintCallable,Category= "Iniciando Combate")
-	void CargarMapaDeBatalla();
 	
 #pragma endregion
 };

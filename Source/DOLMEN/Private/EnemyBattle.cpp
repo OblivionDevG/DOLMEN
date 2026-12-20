@@ -1,5 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
-
+//NOTA IMPORTANTE: LAS FUNCIONES DE RESTAR VIDA DEL ENEMIGO SE ENCUENTRAN IMPLEMENTADAS EN EL BLEUPRINT, PARA MÁS INFORMACIÓN DOBLE CLICK EN LA FUNCIÓN DE TIPO IMPLEMENTABLE DESDE EL ARCHIVO .H 
 
 #include "EnemyBattle.h"
 
@@ -10,33 +10,10 @@ void AEnemyBattle::BeginPlay()
 	ActualHP = MaxHP;
 }
 
-/** Atacar y restar vida funciones **/
 
-void AEnemyBattle::RecibirDanio(int32 Cantidad)
+
+void AEnemyBattle::ReproducirAnimacionHitBattleMontage()
 {
-	if (Cantidad <= 0 || EstaMuerto)
-	{
-		return;
-	}
-
-	// 1. Restar vida
-	ActualHP = FMath::Clamp(ActualHP - Cantidad, 0, MaxHP);
-
-	UE_LOG(LogTemp, Warning,
-		TEXT("HP restante del enemigo: %d"), ActualHP);
-
-	// 2. Comprobar si ha muerto
-	if (ActualHP <= 0)
-	{
-		EstaMuerto = true;
-		ReproducirAnimacionDanioMorir();
-		return;
-	}
-
-	// 3. Si sigue vivo, actualizar la barra
-	ReproducirAnimacionDanioMorir();
-
-	// 4. Reproducir Hit Reaction
 	if (IsValid(GetMesh()))
 	{
 		UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance();
@@ -50,6 +27,7 @@ void AEnemyBattle::RecibirDanio(int32 Cantidad)
 		}
 	}
 }
+
 
 void AEnemyBattle::MorirYDesturirActor()
 {

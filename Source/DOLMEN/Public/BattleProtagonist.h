@@ -3,8 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "EnemyCharacter.h"
-#include "DOLMEN/DOLMENCharacter.h"
+#include "ProtagonistCharacter.h"
 #include "BattleProtagonist.generated.h"
 
 /**
@@ -13,17 +12,12 @@
 class AEnemyBattle;
 UCLASS()
 
-class DOLMEN_API ABattleProtagonist : public ADOLMENCharacter
+class DOLMEN_API ABattleProtagonist : public AProtagonistCharacter
 {
 	GENERATED_BODY()
 
 public:
 	virtual void BeginPlay() override;
-
-	
-	
-	
-	
 	
 protected:
 	virtual void NotifyControllerChanged() override;
@@ -67,9 +61,6 @@ protected:
 	TArray<AEnemyBattle*> EnemigosEnCombate;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = EnemigosEnBatalla)
 	AEnemyBattle* EnemyTarget;
-	
-	
-	
 	
 	
 	

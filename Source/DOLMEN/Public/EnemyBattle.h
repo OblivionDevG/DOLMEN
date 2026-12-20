@@ -27,11 +27,14 @@ public:
 	int32 ActualHP = 100;
 	
 	/**RECIBIR DAÑO**/
-	UFUNCTION(BlueprintCallable, Category = "BattleRPGFunctionsCallables")
+	UFUNCTION(BlueprintImplementableEvent, Category = "BattleRPGFunctionsCallables")
 	void RecibirDanio(int32 Cantidad);
 	
-	UFUNCTION(BlueprintImplementableEvent, Category = "BattleRPGFunctionsCallables")
-	void ReproducirAnimacionDanioMorir();
+	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable, Category = "BattleRPGFunctionsCallables")
+	void ReproducirAnimacionMorir();
+	
+	UFUNCTION (BlueprintCallable, Category = "BattleRPGFunctionsCallables")
+	void ReproducirAnimacionHitBattleMontage();
 	
 	UFUNCTION(BlueprintCallable, Category = "BattleRPGFunctionsCallables")
 	void MorirYDesturirActor();
