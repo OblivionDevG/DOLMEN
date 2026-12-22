@@ -1,14 +1,13 @@
 // Fill out your copyright notice in the Description page of Project Settings.
-#include "ExplorationProtagonist.h"
+#include "Protagonist/ExplorationProtagonist.h"
 #include "Components/BoxComponent.h"
 #include "EnhancedInputComponent.h"
 #include "InputActionValue.h"
 #include "GameFramework/PlayerController.h"
 #include "InputAction.h"
 #include "TimerManager.h"
-#include "Kismet/GameplayStatics.h"
-#include "EnemyExploration.h"
-#include "DolmenGameInstance.h"
+#include "Enemy/EnemyExploration.h"
+#include "DolmenGameInstance/DolmenGameInstance.h"
 #include "EnhancedInputSubsystems.h"
 
 AExplorationProtagonist::AExplorationProtagonist()

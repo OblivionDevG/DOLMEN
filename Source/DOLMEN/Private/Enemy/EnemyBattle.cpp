@@ -1,7 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 //NOTA IMPORTANTE: LAS FUNCIONES DE RESTAR VIDA DEL ENEMIGO SE ENCUENTRAN IMPLEMENTADAS EN EL BLEUPRINT, PARA MÁS INFORMACIÓN DOBLE CLICK EN LA FUNCIÓN DE TIPO IMPLEMENTABLE DESDE EL ARCHIVO .H 
 
-#include "EnemyBattle.h"
+#include "Enemy/EnemyBattle.h"
 
 void AEnemyBattle::BeginPlay()
 {

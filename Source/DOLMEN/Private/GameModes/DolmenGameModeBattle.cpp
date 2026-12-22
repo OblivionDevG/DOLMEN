@@ -1,7 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "DolmenGameModeBattle.h"
+#include "GameModes/DolmenGameModeBattle.h"
 #include "UObject/ConstructorHelpers.h"
 
 

@@ -1,5 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "ProtagonistCharacter.h"
+#include "GameModes/DolmenGameModeExploration.h"
 

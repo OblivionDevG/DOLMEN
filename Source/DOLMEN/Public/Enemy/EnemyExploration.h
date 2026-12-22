@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "EnemyCharacter.h"
+#include "Enemy/Parent/EnemyCharacter.h"
 #include "EnemyExploration.generated.h"
 
 class USphereComponent;

@@ -1,9 +1,9 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-#include "BattleProtagonist.h"
+#include "Protagonist/BattleProtagonist.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
-#include "EnemyBattle.h"
+#include "Enemy/EnemyBattle.h"
 #include "Kismet/GameplayStatics.h"
 #include "InputAction.h"
 

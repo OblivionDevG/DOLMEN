@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "ProtagonistCharacter.h"
+#include "Parent/ProtagonistCharacter.h"
 #include "BattleProtagonist.generated.h"
 
 /**

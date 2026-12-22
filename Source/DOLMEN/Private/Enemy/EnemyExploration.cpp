@@ -1,12 +1,12 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-#include "EnemyExploration.h"
-#include "ExplorationProtagonist.h"
+#include "Enemy/EnemyExploration.h"
+#include "Protagonist/ExplorationProtagonist.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimMontage.h"
 #include "Components/SphereComponent.h"
 #include "Components/SkeletalMeshComponent.h"
-#include "DolmenGameInstance.h"
+#include "DolmenGameInstance/DolmenGameInstance.h"
 
 #include "AIController.h"
 #include "BehaviorTree/BlackboardComponent.h"

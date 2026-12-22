@@ -17,10 +17,13 @@ public class DOLMEN : ModuleRules
 			"InputCore",
 			"EnhancedInput",
 			"AIModule"
+			
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[]
 		{
+			"LevelSequence",
+			"MovieScene"
 		});
 	}
 }

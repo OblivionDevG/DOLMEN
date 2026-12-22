@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "ProtagonistCharacter.h"
+#include "Parent/ProtagonistCharacter.h"
 #include "ExplorationProtagonist.generated.h"
 
 class UBoxComponent;
