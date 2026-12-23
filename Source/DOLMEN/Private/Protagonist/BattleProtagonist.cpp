@@ -79,9 +79,14 @@ void ABattleProtagonist::SetupPlayerInputComponent(UInputComponent* BattleInputC
 /**Atacar y restar vida funciones**/
 void ABattleProtagonist::AttackRPGFunction()
 {
-	
+	if (!IsValid(EnemyTarget))
+	{
+		return;
+	}
+
 	UE_LOG(LogTemp, Warning, TEXT("AttackRPG"));
 	AttackRestarVida();
+	RequestBasicAttack(EnemyTarget);
 }
 void ABattleProtagonist::AttackRestarVida()
 {

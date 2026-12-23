@@ -28,7 +28,7 @@ public:
 	
 	/**RECIBIR DAÑO**/
 	UFUNCTION(BlueprintImplementableEvent, Category = "BattleRPGFunctionsCallables")
-	void RecibirDanio(int32 Cantidad);
+	void RecibirDanio(int32 CantidadDanioRecibido);
 	
 	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable, Category = "BattleRPGFunctionsCallables")
 	void ReproducirAnimacionMorir();

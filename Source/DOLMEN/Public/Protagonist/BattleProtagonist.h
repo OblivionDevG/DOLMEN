@@ -61,7 +61,9 @@ protected:
 	TArray<AEnemyBattle*> EnemigosEnCombate;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = EnemigosEnBatalla)
 	AEnemyBattle* EnemyTarget;
-	
+	/** Solicitar la ejecución del ataque básico */
+	UFUNCTION(BlueprintImplementableEvent, Category = "Battle|Actions")
+	void RequestBasicAttack(AEnemyBattle* TargetEnemy);
 	
 	
 	/**UPROPERTYS STATS DEL JUGADOR**/
