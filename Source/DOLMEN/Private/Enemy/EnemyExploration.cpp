@@ -77,7 +77,33 @@ void AEnemyExploration::OnDetectionBeginOverlap(
 
     UE_LOG(LogTemp, Warning, TEXT("Protagonista detectado"));
 
-    // Obtener GameInstance y asignarle un puntero
+    // Obtener AI Controller
+    AAIController* AIController =
+        Cast<AAIController>(GetController());
+
+    if (!IsValid(AIController))
+    {
+        UE_LOG(LogTemp, Error, TEXT("AI Controller no encontrado"));
+        return;
+    }
+
+    // Obtener Blackboard
+    UBlackboardComponent* Blackboard =
+        AIController->GetBlackboardComponent();
+
+    if (!IsValid(Blackboard))
+    {
+        UE_LOG(LogTemp, Error, TEXT("Blackboard no encontrado"));
+        return;
+    }
+
+    // Evitar iniciar el combate dos veces
+    if (Blackboard->GetValueAsBool(TEXT("CombateIniciado?")))
+    {
+        return;
+    }
+
+    // Obtener GameInstance
     UDolmenGameInstance* GI =
         Cast<UDolmenGameInstance>(GetGameInstance());
 
@@ -89,9 +115,20 @@ void AEnemyExploration::OnDetectionBeginOverlap(
 
     // Establecer ventaja enemiga
     GI->SetEnemyPriority();
-    GI->CargarMapaBatalla();
+
+    // Asignar protagonista al Blackboard
+    Blackboard->SetValueAsObject(
+        TEXT("TargetProtagonistActor"),
+        DetectedProtagonist
+    );
+
+    // Activar comportamiento de combate
+    Blackboard->SetValueAsBool(TEXT("CombateIniciado?"), true);
+
+    // Pendiente de trasladar al Behavior Tree
+    // GI->CargarMapaBatalla();
+
     UE_LOG(LogTemp, Warning, TEXT("Iniciando combate"));
-    
 }
 
 #pragma endregion
@@ -100,9 +137,13 @@ void AEnemyExploration::OnDetectionBeginOverlap(
 #pragma region RecibirAtaqueFunction
 
 /** Recibir ataque del protagonista durante la exploración */
+#pragma region RecibirAtaqueFunction
+
+/** Recibir ataque del protagonista durante la exploración */
 void AEnemyExploration::RecibirAtaque(
     AExplorationProtagonist* Atacante)
 {
+    // Validar protagonista
     if (!IsValid(Atacante))
     {
         return;
@@ -128,33 +169,38 @@ void AEnemyExploration::RecibirAtaque(
         return;
     }
 
-    // Cambiar estado del enemigo
-    Blackboard->SetValueAsBool(TEXT("CombateIniciado?"), true);
+    // Asignar protagonista como objetivo del enemigo
+    Blackboard->SetValueAsObject(
+        TEXT("TargetProtagonistActor"),
+        Atacante
+    );
 
-    // Detener movimiento
-    AIController->StopMovement();
+    // Activar la rama de combate del Behavior Tree
+    Blackboard->SetValueAsBool(
+        TEXT("CombateIniciado?"),
+        true
+    );
 
-    GetCharacterMovement()->StopMovementImmediately();
+    UE_LOG(
+        LogTemp,
+        Warning,
+        TEXT("Ataque recibido de: %s"),
+        *Atacante->GetName()
+    );
 
-    UE_LOG(LogTemp, Warning, TEXT("Enemigo detenido: combate iniciado"));
-
-    // Comprobar que el Skeletal Mesh es válido
+    // Comprobar Skeletal Mesh
     if (!IsValid(GetMesh()))
     {
-        UE_LOG(LogTemp, Error, TEXT("Skeletal Mesh no encontrado"));
         return;
     }
 
-    // Obtener el AnimInstance del enemigo
+    // Obtener AnimInstance
     UAnimInstance* AnimInstance = GetMesh()->GetAnimInstance();
 
-    // Comprobar que tenemos una instancia válida y un Montage asignado
+    // Reproducir animación de reacción al golpe
     if (IsValid(AnimInstance) && IsValid(HitReactionMontage))
     {
-        // Reproducir la animación de reacción
         AnimInstance->Montage_Play(HitReactionMontage);
-
-        UE_LOG(LogTemp, Warning, TEXT("Reproduciendo Hit Reaction"));
     }
 }
 

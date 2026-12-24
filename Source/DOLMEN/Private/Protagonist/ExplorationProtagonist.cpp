@@ -178,7 +178,7 @@ void AExplorationProtagonist::OnDetectionBeginOverlap(
     if (UDolmenGameInstance* GI = Cast<UDolmenGameInstance>(GetGameInstance()))
     {
         GI->SetPlayerPriority();
-        //GI->CargarMapaBatalla();
+        //GI->CargarMapaBatalla(); ESTO YA SE EJECUTA EN EL BP EVENT GRAPH DEL PROTAGONISTA AL FINAL DE REPRODUCIR ANIMACIÓN DE ATAQUE
     }
 }
 
